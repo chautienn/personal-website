@@ -48,8 +48,8 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
                   <a
                     key={link.url}
                     href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    target={link.label === 'ScanSafe App' ? '_self' : '_blank'}
+                    rel={link.label === 'ScanSafe App' ? undefined : 'noreferrer'}
                     className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-gold hover:bg-gold/10"
                   >
                     {link.label}

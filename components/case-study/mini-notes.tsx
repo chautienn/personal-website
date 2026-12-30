@@ -8,6 +8,12 @@ import { cn } from '@/lib/utils'
 
 type Note = Project['notes'][number]
 
+const FAN_PHOTOS = [
+  { src: '/images/lor-note-forms.png', width: 910, height: 742, alt: 'Jotform menu with Lowcountry and Midlands inventory and referral forms' },
+  { src: '/images/lor-note-solution-summary.png', width: 698, height: 588, alt: 'Annual inventory summary card for Lowcountry Orphan Relief' },
+  { src: '/images/lor-note-signout.png', width: 1190, height: 684, alt: 'Signed-out screen with a sign-in button' },
+] as const
+
 function windowFor(i: number, total: number) {
   const span = 1 / total
   const start = i * span
@@ -24,12 +30,7 @@ function FanNote({ note, i, total, progress }: { note: Note; i: number; total: n
   const opacity = useTransform(progress, [Math.max(0, a - 0.05), a + 0.02], [0, 1])
   const y = useTransform(progress, [a, b], [80, 0])
   const flapRotate = useTransform(progress, [a, b], [0, 18])
-  const photos = [
-    { src: '/images/lor-note-forms.png', width: 910, height: 742, alt: 'Jotform menu with Lowcountry and Midlands inventory and referral forms' },
-    { src: '/images/lor-note-solution-summary.png', width: 698, height: 588, alt: 'Annual inventory summary card for Lowcountry Orphan Relief' },
-    { src: '/images/lor-note-signout.png', width: 1190, height: 684, alt: 'Signed-out screen with a sign-in button' },
-  ]
-  const photo = photos[i]
+  const photo = FAN_PHOTOS[i]
 
   return (
     <motion.article
@@ -217,7 +218,7 @@ function MagneticNote({ note, i, total, progress }: { note: Note; i: number; tot
 function MobileNotes({ project }: { project: Project }) {
   return (
     <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 pt-8 pb-12 md:hidden">
-      {project.notes.map((note) => (
+      {project.notes.map((note, i) => (
         <article
           key={note.title}
           className={cn(
@@ -229,6 +230,17 @@ function MobileNotes({ project }: { project: Project }) {
                 : 'border-white/70 bg-card/90',
           )}
         >
+          {project.motif === 'fan' && FAN_PHOTOS[i] && (
+            <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-xl border border-white/80 bg-[#f5f6f3]">
+              <Image
+                src={FAN_PHOTOS[i].src}
+                alt={FAN_PHOTOS[i].alt}
+                fill
+                sizes="(max-width: 767px) calc(100vw - 5rem)"
+                className="object-contain"
+              />
+            </div>
+          )}
           {note.stat && (
             <p className="mb-3 text-sage">
               <MobileTicker value={note.stat.value} />
