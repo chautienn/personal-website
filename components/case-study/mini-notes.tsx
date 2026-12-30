@@ -1,10 +1,11 @@
 'use client'
 
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Project } from '@/lib/data'
 import { cn } from '@/lib/utils'
+import { Flower } from '@/components/botanical/flower'
 
 type Note = Project['notes'][number]
 
@@ -159,6 +160,40 @@ function Ticker({ value, progress, at }: { value: number; progress: MotionValue<
   return <span className="font-serif text-7xl leading-none tabular-nums md:text-8xl">{display}</span>
 }
 
+function MobileTicker({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const [display, setDisplay] = useState(0)
+
+  useEffect(() => {
+    if (!inView || value === 0) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) {
+      setDisplay(value)
+      return
+    }
+
+    let frame = 0
+    const startedAt = performance.now()
+    const duration = 900
+    const animate = (now: number) => {
+      const elapsed = Math.min(1, (now - startedAt) / duration)
+      const eased = 1 - (1 - elapsed) ** 3
+      setDisplay(Math.round(value * eased))
+      if (elapsed < 1) frame = requestAnimationFrame(animate)
+    }
+    frame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(frame)
+  }, [inView, value])
+
+  return (
+    <span ref={ref} className="font-serif text-6xl leading-none tabular-nums">
+      {display}
+    </span>
+  )
+}
+
 function MagneticNote({ note, i, total, progress }: { note: Note; i: number; total: number; progress: MotionValue<number> }) {
   const [a, b] = windowFor(i, total)
   const xRaw = useTransform(progress, [a, b], ['110vw', '0vw'])
@@ -196,8 +231,8 @@ function MobileNotes({ project }: { project: Project }) {
           )}
         >
           {note.stat && (
-            <p className="mb-3 font-serif text-6xl leading-none text-sage">
-              {note.stat.value}
+            <p className="mb-3 text-sage">
+              <MobileTicker value={note.stat.value} />
               {note.stat.suffix}
               <span className="ml-2 align-middle font-sans text-sm font-semibold text-muted-foreground">{note.stat.label}</span>
             </p>
@@ -217,6 +252,46 @@ function MobileNotes({ project }: { project: Project }) {
   )
 }
 
+function MobileFanGrass() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none relative h-28 overflow-hidden md:hidden">
+      {Array.from({ length: 10 }, (_, i) => (
+        <span
+          key={i}
+          className="absolute bottom-0 origin-bottom animate-sway"
+          style={{
+            left: `${5 + i * 10}%`,
+            height: `${58 + (i % 4) * 12}px`,
+            width: '22px',
+            animationDelay: `${(i % 5) * -0.7}s`,
+            animationDuration: `${5.2 + (i % 3) * 0.6}s`,
+          }}
+        >
+          <span className="absolute bottom-0 left-1/2 h-[calc(100%-12px)] w-1 -translate-x-1/2 rounded-full bg-[#5f7d55]" />
+          <span
+            className="absolute top-0 left-1/2 size-4 -translate-x-1/2 rounded-full"
+            style={{ background: i % 3 === 0 ? '#e8c5d8' : i % 3 === 1 ? '#6e1f33' : '#c8a96a' }}
+          />
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function MobileWinnerFlower() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.45 })
+
+  return (
+    <div ref={ref} aria-label="Winner" className="relative flex h-48 items-center justify-center overflow-hidden md:hidden">
+      <div className="relative size-36">
+        <Flower open={inView} petals={10} petalColor="var(--gold)" innerColor="var(--lilac)" centerColor="var(--gold)" className="size-full" />
+        <span className="absolute inset-0 flex items-center justify-center font-serif text-xs font-semibold tracking-[0.18em] text-primary uppercase">Winner</span>
+      </div>
+    </div>
+  )
+}
+
 function CoffeeAssembly({ progress, total }: { progress: MotionValue<number>; total: number }) {
   const [cupStart, cupEnd] = windowFor(0, total)
   const [creamStart, creamEnd] = windowFor(1, total)
@@ -229,7 +304,7 @@ function CoffeeAssembly({ progress, total }: { progress: MotionValue<number>; to
   const handX = useTransform(progress, [handStart, handEnd], [150, 0])
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex h-[34%] justify-center md:h-[46%]">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex h-[70%] justify-center md:h-[46%]">
       <svg viewBox="0 0 600 280" className="h-full w-full max-w-[56rem]" fill="none">
         <rect x="44" y="28" width="144" height="118" rx="12" fill="#fff9ed" fillOpacity=".58" stroke="#b88967" strokeOpacity=".45" strokeWidth="3" />
         <path d="M116 29v116M45 86h142" stroke="#b88967" strokeOpacity=".42" strokeWidth="3" />
@@ -327,6 +402,14 @@ export function MiniNotes({ project }: { project: Project }) {
         </div>
 
         <MobileNotes project={project} />
+
+        {project.motif === 'fan' && <MobileFanGrass />}
+        {project.motif === 'blueprint' && <MobileWinnerFlower />}
+        {project.motif === 'magnetic' && (
+          <div className="relative h-72 overflow-hidden md:hidden">
+            <CoffeeAssembly progress={scrollYProgress} total={total} />
+          </div>
+        )}
 
         {project.motif === 'fan' && (
           <div className="relative z-10 hidden flex-1 items-center overflow-hidden md:flex">
