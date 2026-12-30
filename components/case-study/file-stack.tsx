@@ -51,7 +51,7 @@ function FileCard({
                 href="/ideas"
                 className="group inline-flex items-center gap-2 rounded-full border border-gold bg-gold px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
               >
-                More like this
+                More similar ideas
                 <ArrowUpRight
                   className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

@@ -91,7 +91,7 @@ export function ContactFooter() {
 
         <div className="flex flex-col justify-between gap-3 border-t border-primary-foreground/15 pt-8 text-sm text-primary-foreground/60 md:flex-row">
           <p>© 2027 Chau Tien</p>
-          <p>Designed & built with curiosity.</p>
+          <p></p>
         </div>
       </div>
     </footer>

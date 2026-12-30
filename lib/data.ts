@@ -165,7 +165,7 @@ export const projects: Project[] = [
     summary:
       'Powered by the Gemini API, this 24-hour hackathon project tailors daily itineraries around a user’s personality tags and past preferences while calculating total trip costs upfront. It automatically accounts for food, lodging, transportation, and packing gaps so nothing catches a traveler’s wallet by surprise.',
     disclosure:
-      'Looking back at that sprint, I saw how much smoother trips become when software handles the math upfront. For a second version, I would lean into how people actually travel together—adding automatic group bill splitting, shared savings streaks, and friendly budget challenges to keep everyone on track.',
+      'If I rebuilt it, I would center it on group coordination—bringing in automatic bill splitting, shared savings streaks, and budget challenges so no one gets stuck chasing down receipts.',
     role: 'Front-end developer & designer',
     timeline: 'PalmettoHacks · 36 hours',
     image: '/images/palmetto-preview.png',
