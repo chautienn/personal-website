@@ -23,6 +23,20 @@ export const metadata: Metadata = {
   title: 'Chau Tien — Software, Problem-Solving & Design',
   description:
     'Portfolio of Chau Tien, Computer Science student at the University of South Carolina. Apps and websites including an award-winning developer tool and a live nonprofit inventory platform.',
+  applicationName: 'Chau Tien',
+  openGraph: {
+    type: 'website',
+    title: 'Chau Tien — Software, Problem-Solving & Design',
+    description:
+      'Portfolio of Chau Tien, Computer Science student at the University of South Carolina. Apps and websites including an award-winning developer tool and a live nonprofit inventory platform.',
+    siteName: 'Chau Tien',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Chau Tien — Software, Problem-Solving & Design',
+    description:
+      'Portfolio of Chau Tien, Computer Science student at the University of South Carolina. Apps and websites including an award-winning developer tool and a live nonprofit inventory platform.',
+  },
   generator: 'v0.app',
   icons: {
     icon: [
