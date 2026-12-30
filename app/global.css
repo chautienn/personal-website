@@ -194,3 +194,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 767px) {
+  .file-card {
+    scale: 1 !important;
+    top: auto !important;
+  }
+
+  #skills,
+  #about,
+  #websites,
+  #contact {
+    scroll-margin-top: 4.75rem;
+  }
+}
