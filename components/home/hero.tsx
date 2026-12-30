@@ -52,7 +52,7 @@ export function Hero() {
           custom={1}
           className="font-serif text-7xl leading-[0.9] font-medium tracking-tight text-foreground sm:text-8xl lg:text-[9rem]"
         >
-          Chau <em className="font-normal"><span className="mr-[0.5px]">T</span>ien</em>
+          Chau <em className="font-normal">Tien</em>
         </motion.h1>
         <motion.p
           variants={rise}
