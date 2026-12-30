@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { Project } from '@/lib/data'
 import { cn } from '@/lib/utils'
-import { Flower } from '@/components/botanical/flower'
 
 type Note = Project['notes'][number]
 
@@ -268,27 +267,50 @@ function MobileFanGrass() {
           }}
         >
           <span className="absolute bottom-0 left-1/2 h-[calc(100%-12px)] w-1 -translate-x-1/2 rounded-full bg-[#5f7d55]" />
-          <span
-            className="absolute top-0 left-1/2 size-4 -translate-x-1/2 rounded-full"
-            style={{ background: i % 3 === 0 ? '#e8c5d8' : i % 3 === 1 ? '#6e1f33' : '#c8a96a' }}
-          />
+          <span className="absolute top-0 left-1/2 size-5 -translate-x-1/2">
+            {[0, 1, 2, 3, 4].map((petal) => (
+              <span
+                key={petal}
+                className="absolute top-1/2 left-1/2 size-2.5 rounded-full"
+                style={{
+                  backgroundColor: i % 3 === 0 ? '#e8c5d8' : i % 3 === 1 ? '#6e1f33' : '#c8a96a',
+                  transform: `translate(-50%, -50%) rotate(${petal * 72}deg) translateY(-7px)`,
+                }}
+              />
+            ))}
+            <span className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8a96a]" />
+          </span>
         </span>
       ))}
     </div>
   )
 }
 
-function MobileWinnerFlower() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.45 })
+function BlueprintIllustration({ progress }: { progress: MotionValue<number> }) {
+  const draw = useTransform(progress, [0, 0.9], [0, 1])
+  const seal = useTransform(progress, [0.75, 1], [0, 1])
 
   return (
-    <div ref={ref} aria-label="Winner" className="relative flex h-48 items-center justify-center overflow-hidden md:hidden">
-      <div className="relative size-36">
-        <Flower open={inView} petals={10} petalColor="var(--gold)" innerColor="var(--lilac)" centerColor="var(--gold)" className="size-full" />
-        <span className="absolute inset-0 flex items-center justify-center font-serif text-xs font-semibold tracking-[0.18em] text-primary uppercase">Winner</span>
-      </div>
-    </div>
+    <svg viewBox="0 0 400 600" className="h-full w-full" aria-hidden="true" fill="none">
+      <motion.path
+        d="M200 590 C 200 480, 170 420, 200 340 C 230 260, 160 220, 200 120"
+        stroke="var(--gold)"
+        strokeWidth={2}
+        style={{ pathLength: draw }}
+      />
+      {[
+        'M196 470 C 140 450, 110 410, 120 380 C 160 390, 190 420, 196 470',
+        'M206 330 C 260 310, 290 270, 280 240 C 240 250, 210 290, 206 330',
+        'M196 220 C 150 200, 130 170, 140 150 C 170 160, 190 190, 196 220',
+      ].map((d, i) => (
+        <motion.path key={i} d={d} stroke="var(--lilac)" strokeWidth={1.5} style={{ pathLength: draw }} />
+      ))}
+      <motion.circle cx={200} cy={90} r={34} stroke="var(--gold)" strokeWidth={2} style={{ pathLength: seal }} />
+      <motion.circle cx={200} cy={90} r={26} stroke="var(--gold)" strokeWidth={1} strokeDasharray="3 4" style={{ pathLength: seal }} />
+      <motion.text x={200} y={95} textAnchor="middle" fill="var(--gold)" fontSize={14} fontFamily="serif" style={{ opacity: seal }}>
+        WINNER
+      </motion.text>
+    </svg>
   )
 }
 
@@ -370,8 +392,6 @@ export function MiniNotes({ project }: { project: Project }) {
   const total = project.notes.length
   const dark = project.motif === 'blueprint'
 
-  const draw = useTransform(scrollYProgress, [0, 0.9], [0, 1])
-  const seal = useTransform(scrollYProgress, [0.75, 1], [0, 1])
   const breezeA = useTransform(scrollYProgress, [0, 1], [80, -160])
   const breezeB = useTransform(scrollYProgress, [0, 1], [-40, 120])
   const forestOpacity = useTransform(scrollYProgress, [0.35, 1], [0, 1])
@@ -404,7 +424,11 @@ export function MiniNotes({ project }: { project: Project }) {
         <MobileNotes project={project} />
 
         {project.motif === 'fan' && <MobileFanGrass />}
-        {project.motif === 'blueprint' && <MobileWinnerFlower />}
+        {project.motif === 'blueprint' && (
+          <div aria-label="Toolstone winner blueprint illustration" className="relative h-[34rem] overflow-hidden md:hidden">
+            <BlueprintIllustration progress={scrollYProgress} />
+          </div>
+        )}
         {project.motif === 'magnetic' && (
           <div className="relative h-72 overflow-hidden md:hidden">
             <CoffeeAssembly progress={scrollYProgress} total={total} />
@@ -458,26 +482,9 @@ export function MiniNotes({ project }: { project: Project }) {
 
         {project.motif === 'blueprint' && (
           <div className="relative hidden flex-1 md:block">
-            <svg viewBox="0 0 400 600" className="absolute top-1/2 left-1/2 h-[85%] -translate-1/2" aria-hidden="true" fill="none">
-              <motion.path
-                d="M200 590 C 200 480, 170 420, 200 340 C 230 260, 160 220, 200 120"
-                stroke="var(--gold)"
-                strokeWidth={2}
-                style={{ pathLength: draw }}
-              />
-              {[
-                'M196 470 C 140 450, 110 410, 120 380 C 160 390, 190 420, 196 470',
-                'M206 330 C 260 310, 290 270, 280 240 C 240 250, 210 290, 206 330',
-                'M196 220 C 150 200, 130 170, 140 150 C 170 160, 190 190, 196 220',
-              ].map((d, i) => (
-                <motion.path key={i} d={d} stroke="var(--lilac)" strokeWidth={1.5} style={{ pathLength: draw }} />
-              ))}
-              <motion.circle cx={200} cy={90} r={34} stroke="var(--gold)" strokeWidth={2} style={{ pathLength: seal }} />
-              <motion.circle cx={200} cy={90} r={26} stroke="var(--gold)" strokeWidth={1} strokeDasharray="3 4" style={{ pathLength: seal }} />
-              <motion.text x={200} y={95} textAnchor="middle" fill="var(--gold)" fontSize={14} fontFamily="serif" style={{ opacity: seal }}>
-                WINNER
-              </motion.text>
-            </svg>
+            <div className="absolute top-1/2 left-1/2 aspect-[2/3] h-[85%] -translate-1/2">
+              <BlueprintIllustration progress={scrollYProgress} />
+            </div>
             {project.notes.map((n, i) => (
               <BlueprintNote key={n.title} note={n} i={i} total={total} progress={scrollYProgress} />
             ))}
