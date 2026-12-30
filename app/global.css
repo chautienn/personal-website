@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', ui-serif, Georgia, serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-gold: var(--gold);
+  --color-lilac: var(--lilac);
+  --color-burgundy: var(--burgundy);
+  --color-sage: var(--sage);
+  --color-slate: var(--slate);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-spin-slow: spin 70s linear infinite;
+  --animate-spin-slow-reverse: spin-reverse 70s linear infinite;
+  --animate-spin-badge: spin 28s linear infinite;
+  --animate-sway: sway 6s ease-in-out infinite;
+  --animate-gold-pulse: gold-pulse 1.6s ease-out 1;
+
+  @keyframes spin-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+  @keyframes sway {
+    0%,
+    100% {
+      transform: translateX(-6px) rotate(-8deg);
+    }
+    50% {
+      transform: translateX(6px) rotate(8deg);
+    }
+  }
+  @keyframes gold-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(200 169 106 / 0.7);
+    }
+    60% {
+      box-shadow: 0 0 0 18px rgb(200 169 106 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(200 169 106 / 0);
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --background: #faf8f5;
+  --foreground: #23112e;
+  --card: #fffdfa;
+  --card-foreground: #23112e;
+  --popover: #fffdfa;
+  --popover-foreground: #23112e;
+  --primary: #23112e;
+  --primary-foreground: #faf8f5;
+  --secondary: #e8c5d8;
+  --secondary-foreground: #23112e;
+  --muted: #f1ece6;
+  --muted-foreground: #6b6470;
+  --accent: #e8c5d8;
+  --accent-foreground: #23112e;
+  --destructive: #9b2c3a;
+  --border: #e4dcd3;
+  --input: #e4dcd3;
+  --ring: #c8a96a;
+  --radius: 1rem;
+
+  --gold: #c8a96a;
+  --lilac: #e8c5d8;
+  --burgundy: #6e1f33;
+  --sage: #6f8f78;
+  --slate: #6b6470;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--lilac);
+    color: var(--foreground);
+  }
+}
+
+@utility woven {
+  background-color: rgb(255 253 250 / 0.72);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(35 17 46 / 0.045) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgb(35 17 46 / 0.045) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(45deg, rgb(200 169 106 / 0.05) 0 2px, transparent 2px 9px);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes scansafe-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.scansafe-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.scansafe-track {
+  display: flex;
+  width: max-content;
+  animation: scansafe-marquee 44s linear infinite;
+}
+
+.scansafe-set {
+  display: flex;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scansafe-track {
+    animation-play-state: paused !important;
+  }
+}
+
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(rgb(200 169 106 / 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(200 169 106 / 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility fan-landscape {
+  background:
+    linear-gradient(180deg, #d8eff8 0%, #f8f2e7 54%, #dce8bd 55%, #91ad78 100%);
+}
+
+@utility cafe-landscape {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgb(255 253 250 / 0.7) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 82% 22%, rgb(255 253 250 / 0.55) 0 2px, transparent 3px),
+    linear-gradient(180deg, #f6ead9 0%, #ead5bd 76%, #b7805d 76.5%, #8b5d43 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
