@@ -116,7 +116,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/jzps333/HackEmory-2026',
     links: [
       { label: 'Toolstone Console', url: 'https://hackemory-community-demo-faaa2xtdd-start-958a.vercel.app/overview' },
-      { label: 'ScanSafe App', url: 'https://hackemory-app-demo-ql0oelcc4-start-958a.vercel.app' },
+      { label: 'ScanSafe App', url: 'https://hackemory-app-demo-ql0oelcc4-start-958a.vercel.app/#top' },
       { label: 'Devpost Demo', url: 'https://devpost.com/software/scansafe' },
     ],
     image: '/images/toolstone-preview.png',
